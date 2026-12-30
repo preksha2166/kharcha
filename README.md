@@ -1,5 +1,7 @@
 # Kharcha
 
+[![CI](https://github.com/preksha2166/kharcha/actions/workflows/ci.yml/badge.svg)](https://github.com/preksha2166/kharcha/actions/workflows/ci.yml)
+
 **An AI that pays your rent, but only within limits you set.**
 
 Kharcha is a money copilot for international students living on a loan and money from home. It reads your lease, fee notices and loan letter, warns you **7 days before** a bill with a plan, and pays through **PayPal** on the smartest day, never outside the limits you approved.
