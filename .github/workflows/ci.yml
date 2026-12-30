@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12.3" # same version Render runs (see render.yaml)
+          python-version: "3.12" # Render pins 3.12.3; the exact patch has no Ubuntu 26.04 build
           cache: pip
           cache-dependency-path: backend/requirements.txt
       - name: Install dependencies
