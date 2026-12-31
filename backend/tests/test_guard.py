@@ -60,3 +60,16 @@ def test_user_approval_skips_limits_but_not_safety():
     assert check(mandate=None, user_approved=True).allowed
     assert not check(already_paid=True, user_approved=True).allowed
     assert not check(has_saved_paypal=False, user_approved=True).allowed
+
+
+def test_amount_exactly_at_limit_is_allowed():
+    assert check(amount=1250).allowed
+
+
+def test_one_cent_above_limit_is_blocked():
+    d = check(amount=1250.01)
+    assert not d.allowed and d.code == "within_limit"
+
+
+def test_payee_match_ignores_case_and_spaces():
+    assert check(bill_payee_email="  Landlord@Example.COM ").allowed
