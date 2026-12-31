@@ -73,3 +73,26 @@ def test_one_cent_above_limit_is_blocked():
 
 def test_payee_match_ignores_case_and_spaces():
     assert check(bill_payee_email="  Landlord@Example.COM ").allowed
+
+
+def test_window_edges_are_inclusive():
+    # window is 3 days before to 4 days after the due date
+    assert check(pay_date=date(2026, 11, 28)).allowed
+    assert check(pay_date=date(2026, 12, 5)).allowed
+    assert check(pay_date=date(2026, 12, 6)).code == "in_window"
+
+
+def test_paying_on_expiry_day_is_allowed():
+    last_day = MandateSpec(**{**MANDATE.__dict__, "valid_until": DUE})
+    assert check(mandate=last_day).allowed
+
+
+def test_cushion_blocks_payment_that_would_dip_below_it():
+    assert check(money_available=1300, cushion=50).allowed
+    d = check(money_available=1300, cushion=150)
+    assert d.code == "no_overdraft" and "cushion" in d.reason
+
+
+def test_first_failed_rule_is_reported():
+    d = check(already_paid=True, amount=5000)
+    assert d.code == "not_already_paid"
